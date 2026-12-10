@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Full Stack Developer | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080c16;
+    --surface: #101827;
+    --surface-light: #151f31;
+    --text: #f4f7ff;
+    --muted: #9ba9bf;
+    --accent: #64e5c2;
+    --blue: #6da7ff;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.hero {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 0;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    background: rgba(100,229,194,.08);
+    border: 1px solid rgba(100,229,194,.2);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 24px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    margin-bottom: 25px;
+}
+
+.gradient {
+    background: linear-gradient(100deg, var(--accent), var(--blue));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 610px;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--accent);
+    color: #07120f;
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(100,229,194,.2);
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.profile-card {
+    background: linear-gradient(145deg, #17253a, #0d1421);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #64e5c2, #6da7ff);
+    display: grid;
+    place-items: center;
+    color: #08131b;
+    font-size: 32px;
+    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 24px;
+}
+
+.profile-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+}
+
+.profile-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px 0 24px;
+}
+
+.profile-info {
+    display: grid;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.info span:first-child { color: var(--muted); }
+.info span:last-child { text-align: right; }
+
+section { padding: 85px 0; }
+
+.section-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 10px 0 18px;
+}
+
+.section-desc {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 38px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat, .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.stat:hover, .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(100,229,194,.4);
+}
+
+.stat h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background: var(--surface-light);
+    color: #c8d5e8;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.project h3 {
+    margin: 10px 0;
+    font-size: 21px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.experience {
+    border-left: 2px solid rgba(100,229,194,.4);
+    padding-left: 28px;
+    margin-top: 35px;
+}
+
+.experience-item {
+    position: relative;
+    padding-bottom: 35px;
+}
+
+.experience-item::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.experience-item h3 {
+    font-size: 19px;
+}
+
+.experience-item .date {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.experience-item p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.contact-box {
+    background: linear-gradient(130deg, #142d35, #17233a);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 55px 30px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px auto 28px;
+    max-width: 550px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media(max-width: 850px) {
+    .hero { grid-template-columns: 1fr; padding: 65px 0; }
+    .profile-card { max-width: 450px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+    .nav-links { gap: 12px; font-size: 11px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid, .projects { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    h1 { letter-spacing: -1.5px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+    <a href="#" class="logo">S<span>.</span>M</a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div>
+        <div class="availability">
+            <span class="dot"></span>
+            AVAILABLE FOR OPPORTUNITIES
+        </div>
+
+        <h1>
+            Building Digital
+            <span class="gradient">Experiences</span>
+            That Scale.
+        </h1>
+
+        <p>
+            Hi, I'm Saddam Mian — a Senior Full Stack Developer
+            with 7+ years of experience building scalable,
+            performant and user-focused web applications.
+            I turn complex business requirements into clean,
+            reliable software solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn secondary">Let's Connect</a>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">SM</div>
+        <h2>Saddam Mian</h2>
+        <p>Senior Full Stack Developer</p>
+
+        <div class="profile-info">
+            <div class="info">
+                <span>Experience</span>
+                <span>7+ Years</span>
+            </div>
+            <div class="info">
+                <span>Specialization</span>
+                <span>Full Stack Engineering</span>
+            </div>
+            <div class="info">
+                <span>Frontend</span>
+                <span>React / Next.js</span>
+            </div>
+            <div class="info">
+                <span>Backend</span>
+                <span>Node.js / Express</span>
+            </div>
+            <div class="info">
+                <span>Database</span>
+                <span>PostgreSQL / SQL</span>
+            </div>
+            <div class="info">
+                <span>Availability</span>
+                <span style="color:var(--accent)">Open to Work</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2 class="section-title">Engineering with Purpose.</h2>
+    <p class="section-desc">
+        I am a full stack engineer passionate about creating
+        maintainable, scalable and high-performance applications.
+        My experience spans frontend architecture, backend APIs,
+        database design, application optimization and enterprise
+        application development.
+        I focus on writing clean code, solving real-world problems
+        and delivering meaningful business value.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>7+</h3>
+            <p>Years of Experience</p>
+        </div>
+        <div class="stat">
+            <h3>Full</h3>
+            <p>Stack Development</p>
+        </div>
+        <div class="stat">
+            <h3>API</h3>
+            <p>Design & Integration</p>
+        </div>
+        <div class="stat">
+            <h3>Scale</h3>
+            <p>Performance & Architecture</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="section-label">02 / TECHNICAL EXPERTISE</div>
+    <h2 class="section-title">My Technology Stack.</h2>
+    <p class="section-desc">
+        Technologies and engineering practices I use to build
+        modern full-stack applications.
+    </p>
+
+    <div class="skills-grid">
+        <div class="card">
+            <h3>Frontend Development</h3>
+            <div class="tags">
+                <span class="tag">React.js</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">JavaScript ES6+</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Redux Toolkit</span>
+                <span class="tag">React Query</span>
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3 / SCSS</span>
+                <span class="tag">Tailwind CSS</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Backend Development</h3>
+            <div class="tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">Express.js</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">JWT</span>
+                <span class="tag">RBAC</span>
+                <span class="tag">Prisma ORM</span>
+                <span class="tag">Zod</span>
+                <span class="tag">RabbitMQ</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Database & Architecture</h3>
+            <div class="tags">
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Microservices</span>
+                <span class="tag">Micro Frontends</span>
+                <span class="tag">System Design</span>
+                <span class="tag">API Architecture</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Testing & Quality</h3>
+            <div class="tags">
+                <span class="tag">Jest</span>
+                <span class="tag">React Testing Library</span>
+                <span class="tag">Vitest</span>
+                <span class="tag">Supertest</span>
+                <span class="tag">Code Reviews</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>DevOps & Tools</h3>
+            <div class="tags">
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">Docker</span>
+                <span class="tag">AWS</span>
+                <span class="tag">Nginx</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Webpack</span>
+                <span class="tag">CI/CD</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Engineering Practices</h3>
+            <div class="tags">
+                <span class="tag">Performance Optimization</span>
+                <span class="tag">Responsive Design</span>
+                <span class="tag">SSR / SSG</span>
+                <span class="tag">Accessibility</span>
+                <span class="tag">SEO</span>
+                <span class="tag">Agile / Scrum</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="section-label">03 / SELECTED WORK</div>
+    <h2 class="section-title">Projects & Engineering.</h2>
+    <p class="section-desc">
+        A selection of application development work and
+        engineering capabilities.
+    </p>
+
+    <div class="projects">
+        <div class="card project">
+            <span class="project-number">PROJECT 01</span>
+            <h3>PlantPulse</h3>
+            <p>
+                Industrial monitoring platform concept featuring
+                simulated equipment data, virtual controllers,
+                sensor monitoring, alarm management and work orders.
+            </p>
+            <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Prisma</span>
+            </div>
+        </div>
+
+        <div class="card project">
+            <span class="project-number">PROJECT 02</span>
+            <h3>QCMS</h3>
+            <p>
+                Quality Control Management System with role-based
+                access, inspection workflows, defect tracking
+                and management dashboards.
+            </p>
+            <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Express</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">JWT</span>
+            </div>
+        </div>
+
+        <div class="card project">
+            <span class="project-number">PROJECT 03</span>
+            <h3>ShopSphere</h3>
+            <p>
+                E-commerce microservices architecture with
+                independent product and order services,
+                API gateway and asynchronous messaging.
+            </p>
+            <div class="tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">RabbitMQ</span>
+                <span class="tag">Microservices</span>
+            </div>
+        </div>
+
+        <div class="card project">
+            <span class="project-number">PROJECT 04</span>
+            <h3>Enterprise Applications</h3>
+            <p>
+                Enterprise web application development,
+                reusable UI architecture, legacy modernization,
+                API integration and frontend performance optimization.
+            </p>
+            <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Redux Toolkit</span>
+                <span class="tag">AG Grid</span>
+                <span class="tag">REST APIs</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience">
+    <div class="section-label">04 / PROFESSIONAL JOURNEY</div>
+    <h2 class="section-title">Experience & Growth.</h2>
+
+    <div class="experience">
+        <div class="experience-item">
+            <h3>Tata Consultancy Services (TCS)</h3>
+            <div class="date">December 2018 – October 2025</div>
+            <p>
+                Worked on enterprise application development,
+                React-based UI engineering, Redux Toolkit,
+                REST API integration, legacy application
+                modernization and reusable component development
+                across multiple business domains.
+            </p>
+        </div>
+
+        <div class="experience-item">
+            <h3>Hexaware Technologies</h3>
+            <div class="date">April 2026 – August 2026</div>
+            <p>
+                Joined as System Analyst (G5). Employment ended
+                in August 2026.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact-box">
+        <div class="section-label">05 / GET IN TOUCH</div>
+        <h2 class="section-title">Let's Build Something Great.</h2>
+        <p>
+            Looking for a Senior Full Stack Developer who can
+            build scalable applications and solve complex
+            engineering challenges? Let's connect.
+        </p>
+
+        <!-- Replace with your actual contact details -->
+        <div class="buttons" style="justify-content:center">
+            <a href="mailto:your-email@example.com" class="btn primary">
+                Email Me ↗
+            </a>
+            <a href="https://www.linkedin.com/in/your-profile/"
+               target="_blank" rel="noopener noreferrer"
+               class="btn secondary">
+                LinkedIn ↗
+            </a>
+            <a href="https://github.com/your-username"
+               target="_blank" rel="noopener noreferrer"
+               class="btn secondary">
+                GitHub ↗
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Saddam Mian · Designed & Built with HTML and CSS
+</footer>
+
+</div>
+</body>
+</html>
